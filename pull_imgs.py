@@ -8,7 +8,7 @@ def open_json():
             data = json.load(file)
     except Exception as e:
         print(">> An error occurred : cannot open imgs.json")
-        print(f"Traceback : {e.__traceback__}")
+        print(f"Traceback : {e.args[1]}")
         return None
     else:
         print(">> Successfully retrieved images")
@@ -16,7 +16,6 @@ def open_json():
 
 def pick_random_image(data):
     if data is None:
-        print(">> Cannot pick random image because of empty data")
         return
     print(">> Picking a random image")
     elem = ch(data['query']['categorymembers'])
