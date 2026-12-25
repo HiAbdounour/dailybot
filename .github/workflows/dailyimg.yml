@@ -22,11 +22,6 @@ jobs:
               with:
                 python-version: '3.12'
 
-            - name: DEBUG json file
-              run: |
-                echo [THIS IS A DEBUG] Please remove it once it's completed
-                head -c 1000 imgs.json
-
             - name: Install dependencies
               run: |
                 python -m pip install --upgrade pip
