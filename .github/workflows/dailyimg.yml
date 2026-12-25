@@ -3,6 +3,8 @@ on:
     schedule:
         - cron: "1 0 * * *"
           timezone: "Europe/Paris"
+
+    workflow-dispatch:
 jobs:
     run:
         runs-on: ubuntu-latest
