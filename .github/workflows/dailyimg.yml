@@ -4,7 +4,7 @@ on:
         - cron: "1 0 * * *"
           timezone: "Europe/Paris"
 
-    workflow-dispatch:
+    workflow_dispatch:
 jobs:
     run:
         runs-on: ubuntu-latest
