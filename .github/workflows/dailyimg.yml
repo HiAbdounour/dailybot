@@ -25,10 +25,15 @@ jobs:
                 python -m pip install --upgrade pip
                 pip install -r requirements.txt
 
-            - name: Run Updater (Python script dailyimg.py)
+            - name: Run Pulling
               run: python pull_imgs.py
 
+            - name: Run Pushing
+              env:
+                WIKIAPI_URL : ${{secrets.WIKIAPI_URL}}
+                IMGBOT_NAME: ${{secrets.IMGBOT_NAME}}
+                IMGBOT_PASSWORD: ${{secrets.IMGBOT_PASSWORD}}
+              run: python push_imgs.py
 
-
-            - name: Indicate end of process
-              run: echo "Workflow ended"
+            - name: State end of process
+              run: echo Workflow ended
