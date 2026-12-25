@@ -22,10 +22,9 @@ jobs:
               with:
                 python-version: '3.12'
 
-            - name: DEBUG pwd and find json file
+            - name: DEBUG json file
               run: |
-                pwd
-                ls -a
+                head -c 1000 imgs.json
 
             - name: Install dependencies
               run: |
