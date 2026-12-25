@@ -15,7 +15,7 @@ jobs:
 
             - name: Retrieve images from Category:Photos
               run: |
-                curl "${{secrets.WIKIAPI_URL}}?action=query&list=categorymembers&cmtitle=Cat%C3%A9gorie%3APhotos&cmtype=file&cmlimit=max&format=json" -o imgs.json
+                curl "${{secrets.WIKIAPI_URL}}?action=query&list=categorymembers&cmtitle=Cat%C3%A9gorie%3APhotos&cmtype=file&cmlimit=max&format=json" -H "User-Agent: dailybot/1.0 (https://github.com/HiAbdounour/dailybot IvecoClasse on Miraheze)" -o imgs.json
 
             - name: Setup Python 3.12
               uses: actions/setup-python@v4
@@ -24,6 +24,7 @@ jobs:
 
             - name: DEBUG json file
               run: |
+                echo [THIS IS A DEBUG] Please remove it once it's completed
                 head -c 1000 imgs.json
 
             - name: Install dependencies
